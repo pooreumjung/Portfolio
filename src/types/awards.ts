@@ -7,6 +7,6 @@ export interface Award {
   title: string;
   issuer: string;
   period: string;
-  project: string;
+  project?: string;
   links?: AwardLink[];
 }

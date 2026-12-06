@@ -46,6 +46,7 @@ export default function Awards() {
                 <h3 className={titleStyles}>{award.title}</h3>
                 <span className={periodStyles}>{award.period}</span>
               </div>
+              {award.project && (
               <div className={projectRowStyles}>
                 <span className={projectLabelStyles}>{award.project}</span>
                 {award.links?.[0] && (
@@ -60,6 +61,7 @@ export default function Awards() {
                   </a>
                 )}
               </div>
+              )}
             </Card>
           </motion.div>
         ))}

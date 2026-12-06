@@ -66,6 +66,70 @@ export const projects: Project[] = [
       "실사용자가 있는 운영 서비스다 보니, 새 기능을 추가하는 것보다 이미 동작하는 걸 깨뜨리지 않는 게 더 중요하다는 걸 체감했습니다. 문제가 생기면 감으로 짐작하기보다 지표부터 확인하고 원인을 좁혀가는 습관이 생겼고, 작은 변경 하나에도 운영에 미칠 영향을 먼저 생각하게 됐습니다.",
   },
   {
+    title: "BOTEM",
+    period: "KUSITMS 34th · Backend",
+    activePeriod: "2026.10 - 2026.12",
+    description: "친구들이 함께 돈을 모아 선물하는 생일·서프라이즈 펀딩 서비스",
+    highlight: "KUSITMS 34기 밋업 프로젝트",
+    image: "/botem-v2.png",
+    imageFit: "cover",
+    links: [{ label: "GitHub", href: "https://github.com/KUSITMS-BOTEM/BOTEM-BE" }],
+    stack: [
+      "Kotlin",
+      "Spring Boot 4",
+      "Spring Security",
+      "Spring Data JPA",
+      "MySQL",
+      "Redis",
+      "Flyway",
+      "AWS",
+      "CloudFront",
+      "SQS",
+      "Terraform",
+      "Docker",
+      "Nginx",
+      "GitHub Actions",
+      "Sentry",
+      "Prometheus",
+      "Grafana Cloud",
+      "Loki",
+      "Testcontainers",
+      "k6",
+      "Kover",
+    ],
+    intro:
+      "KUSITMS 34기 프로젝트로, 친구들이 함께 돈을 보태 생일 선물을 사 주는 펀딩 서비스입니다. 백엔드 2명 중 한 명으로 프로젝트 초기 세팅부터 인증·회원·위시·친구, 펀딩 보태기·입금 확인, 배포·모니터링·AWS 인프라까지 담당했습니다.",
+    features: [
+      "카카오 로그인과 카카오톡 친구 자동 연결",
+      "위시 목록과 추천 상품, 친구 공개 위시 프로필",
+      "펀딩 금액·메시지 보태기와 개설자용 입금 확인 관리",
+      "받는 사람 모르게 준비하는 서프라이즈 펀딩",
+      "결과 공개와 롤링페이퍼(사진·음성)·감사카드",
+    ],
+    contribution:
+      "부하 테스트로 병목을 찾아 성능을 개선하고, 동시성·후속 작업 유실·파일 접근 보안·인프라 재현성 문제를 해결했습니다.",
+    contributionPoints: [
+      {
+        text: "k6 혼합 부하에서 DB 실행 문장의 53%가 트랜잭션 제어 문장임을 찾아 auto-commit 설정과 회원 상태 Redis 캐시로 동시 2,000명 처리량 26~42% 개선 (로컬 동일 조건 비교)",
+      },
+      {
+        text: "펀딩 행 비관적 락과 requestKey 유니크 제약으로 비회원 200명 동시 보태기 금액·건수 유실 0건, 실제 병목이 락이 아닌 BCrypt임을 측정으로 확인",
+      },
+      {
+        text: "Transactional Outbox + SQS·DLQ로 탈퇴 후속 작업이 서버 종료·실패에도 유실되지 않도록 전환 (운영 적용)",
+      },
+      {
+        text: "공개 S3 URL로 노출되던 비공개 파일을 CloudFront Signed URL로 보호해 직접 접근 차단(200→403), TTFB p50 76ms→46ms",
+      },
+      {
+        text: "콘솔로 만든 운영 리소스 23개를 Terraform으로 import해 plan 변경 0건으로 코드화, 전체 IP에 열린 SSH·DB 보안 그룹 축소",
+      },
+      {
+        text: "Nginx Blue/Green 무중단 배포, GitHub OIDC 임시 자격 증명, Kover 라인 커버리지 90% CI 게이트 구축",
+      },
+    ],
+  },
+  {
     title: "SEMOSAN",
     period: "KUSITMS 33rd · Backend",
     activePeriod: "2026.04 - 진행 중",

@@ -2,6 +2,12 @@ import type { ExperienceItem } from "@/types/experience";
 
 export const experiences: ExperienceItem[] = [
   {
+    period: "2027.01 ~",
+    roles: ["IT"],
+    title: "NH농협손해보험",
+    points: ["IT 부문 최종 합격, 2027년 1월 입사 예정"],
+  },
+  {
     period: "2026.01 ~ Present",
     roles: ["Server Developer"],
     title: "Team EAT-SSU",
