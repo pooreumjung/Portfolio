@@ -16,7 +16,7 @@ export const ABOUT_COPY = {
 } as const;
 
 export const education: Certification[] = [
-  { title: "숭실대학교 컴퓨터학부", subtitle: "2027.02 졸업예정 · 학점 3.99 / 4.5", period: "2021.03 ~ 2027.02" },
+  { title: "숭실대학교 컴퓨터학부", subtitle: "2027.02 졸업예정 · 학점 4.03 / 4.5", period: "2021.03 ~ 2027.02" },
 ];
 
 export const certifications: Certification[] = [
